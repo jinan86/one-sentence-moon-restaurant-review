@@ -18,10 +18,15 @@ ENTRY = (
 )
 
 
+def validate(text: str) -> None:
+    """The entry must read as exactly one sentence."""
+    assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
+
+
 def main() -> None:
     text = ENTRY.strip()
     assert 1 <= len(text) <= 240, f"entry is {len(text)} characters"
-    assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
+    validate(text)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
